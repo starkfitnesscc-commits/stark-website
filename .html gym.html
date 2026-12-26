@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b08">
+  <meta name="description" content="Train stronger at Stark Fitness Club. Explore membership packages, workout demos and contact details.">
+  <title>Stark Fitness Club | Train Strong. Live Strong.</title>
+  <style>
+    :root{--lime:#a6f20b;--lime2:#7fcb00;--ink:#080a08;--panel:#111611;--muted:#aab2a5;--white:#f7f9f4}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:var(--white);font-family:Inter,Arial,Helvetica,sans-serif;line-height:1.5}
+    a{color:inherit;text-decoration:none}.container{width:min(1160px,92%);margin:auto}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(5,7,5,.91);backdrop-filter:blur(14px);border-bottom:1px solid #293022}
+    .nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:950;letter-spacing:1px;font-size:1.25rem}
+    .brand img{width:56px;height:56px;object-fit:contain}.brand span em{display:block;color:var(--lime);font-style:normal;font-size:.62rem;letter-spacing:3px;margin-top:-5px}
+    .navlinks{display:flex;gap:27px;align-items:center;color:#d9dfd5;font-size:.92rem}.navlinks a:hover{color:var(--lime)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 21px;border-radius:999px;background:var(--lime);color:#10150a;font-weight:900;border:1px solid var(--lime);transition:.2s;cursor:pointer}
+    .btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px #a6f23038}.btn.outline{background:transparent;color:var(--white);border-color:#59634c}
+    .menu{display:none;background:none;color:white;border:0;font-size:1.8rem}
+    .hero{position:relative;overflow:hidden;padding:76px 0 65px;background:radial-gradient(ellipse at 78% 35%,#243714 0,transparent 42%),linear-gradient(120deg,#080a08 35%,#10180b)}
+    .hero:after{content:"";position:absolute;width:520px;height:520px;border:1px solid #a6f20b20;border-radius:50%;right:-160px;top:-160px;box-shadow:0 0 0 45px #a6f20b08,0 0 0 90px #a6f20b05}
+    .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:48px;position:relative;z-index:1}
+    .eyebrow{color:var(--lime);font-weight:900;letter-spacing:3px;text-transform:uppercase;font-size:.78rem}
+    h1{font-size:clamp(3rem,6vw,5.7rem);line-height:.98;letter-spacing:-3px;margin:16px 0 20px;font-weight:1000}
+    h1 span{color:var(--lime)}.hero p{color:#c0c8bb;max-width:540px;font-size:1.08rem}
+    .hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:28px}.trust{display:flex;gap:22px;flex-wrap:wrap;margin-top:35px;color:#c5cec0;font-size:.88rem}.trust b{color:var(--lime);font-size:1.1rem;margin-right:5px}
+    .hero-logo{width:min(100%,430px);max-height:420px;object-fit:contain;display:block;margin:auto;filter:drop-shadow(0 15px 50px #000)}
+    .slide-wrap{padding:30px 0 55px}.slider{position:relative;border:1px solid #293421;border-radius:24px;overflow:hidden;background:#10140e;min-height:280px}
+    .slide{display:none;align-items:center;justify-content:center;min-height:280px}.slide.active{display:flex;animation:fade .5s}.slide img{display:block;width:100%;max-height:680px;object-fit:contain;background:#050605}
+    .slide-caption{position:absolute;left:25px;bottom:20px;background:#070907d9;padding:10px 15px;border-radius:12px;color:white;font-weight:800}
+    .slider-controls{position:absolute;right:18px;bottom:18px;display:flex;gap:8px}.slider-controls button{width:40px;height:40px;border-radius:50%;border:1px solid #ffffff70;background:#0a0d09d9;color:white;font-size:1.2rem;cursor:pointer}
+    .dots{display:flex;justify-content:center;gap:8px;margin-top:15px}.dots button{width:8px;height:8px;border:0;border-radius:20px;background:#526047;padding:0;cursor:pointer}.dots button.active{width:25px;background:var(--lime)}
+    section{padding:76px 0}.section-head{text-align:center;max-width:700px;margin:0 auto 38px}.section-head h2{font-size:clamp(2rem,4vw,3.2rem);line-height:1.05;margin:10px 0}.section-head p{color:var(--muted);margin:0}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.feature,.price-card,.demo-card{background:linear-gradient(145deg,#151c12,#0e120d);border:1px solid #293522;border-radius:20px;padding:25px}
+    .feature-icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:#a6f21b18;color:var(--lime);font-size:1.5rem}.feature h3{margin:16px 0 6px}.feature p{color:var(--muted);margin:0;font-size:.94rem}
+    .pricing{background:linear-gradient(180deg,#0a0d08,#0e140a 55%,#090b08)}
+    .price-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.price-card{padding:25px 20px;text-align:center;position:relative;overflow:hidden}.price-card.popular{border-color:var(--lime);box-shadow:0 0 35px #a6f21b12}.price-card .tag{color:var(--lime);font-size:.72rem;font-weight:900;letter-spacing:1.5px;text-transform:uppercase}.price-card h3{font-size:1.25rem;margin:10px 0 3px}.price{font-size:2.4rem;font-weight:1000;letter-spacing:-1px;margin:8px 0}.price small{font-size:.9rem;color:var(--muted);font-weight:600}.price-card p{font-size:.85rem;color:var(--muted);min-height:42px}.price-card .btn{width:100%;padding:11px;font-size:.88rem}
+    .offer-note{text-align:center;color:#c9d2c1;margin-top:24px;font-size:.9rem}.offer-note strong{color:var(--lime)}
+    .demo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.demo-card{padding:0;overflow:hidden}.demo-art{height:205px;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#2b4218,#10170c 70%);position:relative;overflow:hidden}.demo-art:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 65%,#0e120d)}
+    .figure{position:relative;width:110px;height:145px;z-index:1;animation:bob 1.6s ease-in-out infinite alternate}.head{position:absolute;width:28px;height:28px;border-radius:50%;background:var(--lime);left:42px;top:3px}.torso{position:absolute;width:34px;height:57px;border-radius:18px 18px 12px 12px;background:#e8eee2;left:39px;top:34px}.limb{position:absolute;width:13px;height:58px;border-radius:10px;background:var(--lime);transform-origin:top center}.arm1{left:39px;top:42px;transform:rotate(35deg)}.arm2{left:67px;top:42px;transform:rotate(-35deg)}.leg1{left:43px;top:85px;transform:rotate(12deg)}.leg2{left:62px;top:85px;transform:rotate(-12deg)}
+    .demo-art.push .figure{transform:rotate(78deg) scale(.8);animation:push 1.8s ease-in-out infinite alternate}.demo-art.plank .figure{transform:rotate(82deg) scale(.72);animation:plank 2.4s ease-in-out infinite alternate}.demo-art.squat .leg1{animation:squat 1.4s ease-in-out infinite alternate}.demo-art.squat .leg2{animation:squat 1.4s ease-in-out infinite alternate}
+    .demo-info{padding:20px}.demo-info h3{margin:0 0 5px}.demo-info p{color:var(--muted);font-size:.9rem;margin:0 0 13px}.demo-info a{color:var(--lime);font-weight:800;font-size:.88rem}
+    .contact{background:linear-gradient(120deg,#18230e,#0d110a);border-top:1px solid #344324;border-bottom:1px solid #344324}.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}.contact h2{font-size:clamp(2.2rem,4vw,3.5rem);line-height:1.05;margin:12px 0}.contact p{color:#c2cbb9}.contact-list{display:grid;gap:12px}.contact-item{display:flex;align-items:center;gap:14px;background:#090d08a8;border:1px solid #344324;padding:14px 17px;border-radius:14px}.contact-item .symbol{font-size:1.35rem;color:var(--lime)}.contact-item small{display:block;color:var(--muted)}.contact-item strong{font-size:1.02rem}
+    footer{padding:28px 0;color:#9ca695;font-size:.86rem}.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer-inner strong{color:var(--lime)}
+    .whatsapp{position:fixed;right:20px;bottom:20px;z-index:30;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#20c766;color:white;font-size:1.6rem;box-shadow:0 8px 25px #0008}
+    @keyframes fade{from{opacity:.3}to{opacity:1}}@keyframes bob{from{translate:0 0}to{translate:0 -7px}}@keyframes push{from{translate:0 6px}to{translate:0 -5px}}@keyframes plank{from{translate:-3px 2px}to{translate:3px -2px}}@keyframes squat{from{transform:rotate(10deg)}to{transform:rotate(40deg)}}
+    @media(max-width:850px){.hero-grid,.contact-grid{grid-template-columns:1fr}.hero{text-align:center}.hero p{margin-inline:auto}.hero-actions,.trust{justify-content:center}.hero-logo{max-height:300px}.price-grid{grid-template-columns:repeat(2,1fr)}.features,.demo-grid{grid-template-columns:1fr 1fr}.navlinks{display:none;position:absolute;top:78px;left:0;right:0;background:#090c08;padding:20px 5%;flex-direction:column;align-items:flex-start;border-bottom:1px solid #293022}.navlinks.open{display:flex}.menu{display:block}.nav>.btn{display:none}}
+    @media(max-width:560px){section{padding:58px 0}.hero{padding:55px 0}.hero-grid{gap:20px}h1{letter-spacing:-2px}.price-grid,.features,.demo-grid{grid-template-columns:1fr}.slider{border-radius:15px}.slide{min-height:220px}.slide img{max-height:560px}.slide-caption{font-size:.75rem;left:10px;bottom:10px}.slider-controls{right:10px;bottom:10px}.price-card p{min-height:0}.contact-item strong{font-size:.92rem}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+<header class="topbar">
+  <div class="container nav">
+    <a class="brand" href="#home"><img src="c:\Users\Home\Desktop\Stark\WhatsApp Image 2026-04-13 at 19.01.21.jpeg" alt="Stark Fitness Club logo"><span>STARK<em>FITNESS CLUB</em></span></a>
+    <nav class="navlinks" id="navlinks"><a href="#home">Home</a><a href="#about">Why Stark</a><a href="#offers">Membership</a><a href="#workouts">Workout demos</a><a href="#contact">Contact</a></nav>
+    <a class="btn" href="#offers">Join the club ↗</a>
+    <button class="menu" id="menu" aria-label="Open navigation">☰</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">Your strength. Your journey.</div>
+        <h1>BUILD A<br><span>STRONGER</span><br>YOU.</h1>
+        <p>Make every workout count at Stark Fitness Club. Get moving with modern workout equipment, expert trainers and membership plans to match your goals.</p>
+        <div class="hero-actions"><a class="btn" href="#offers">Explore packages ↗</a><a class="btn outline" href="tel:+918078412225">Call 8078412225</a></div>
+        <div class="trust"><span><b>✓</b> Modern equipment</span><span><b>✓</b> Expert trainers</span><span><b>✓</b> Flexible packages</span></div>
+      </div>
+      <div><img class="hero-logo" src="c:\Users\Home\Desktop\Stark\WhatsApp Image 2026-04-13 at 19.01.21.jpeg" alt="Stark Fitness Club emblem"></div>
+    </div>
+  </section>
+
+  <div class="container slide-wrap" aria-label="Stark Fitness Club gallery">
+    <div class="slider" id="slider">
+      <div class="slide active"><img src="assets/stark-offer-poster.webp" alt="Stark Fitness Club promotional poster with membership prices"><div class="slide-caption">STARK FITNESS CLUB · MEMBERSHIP OFFERS</div></div>
+      <div class="slide"><img src="c:\Users\Home\Desktop\Stark\WhatsApp Image 2026-04-13 at 19.01.21.jpeg" alt="Stark Fitness Club logo"><div class="slide-caption">TRAIN STRONG. LIVE STRONG.</div></div>
+      <div class="slider-controls"><button id="prev" aria-label="Previous slide">‹</button><button id="next" aria-label="Next slide">›</button></div>
+    </div>
+    <div class="dots" id="dots"><button class="active" aria-label="Slide 1"></button><button aria-label="Slide 2"></button></div>
+  </div>
+
+  <section id="about">
+    <div class="container">
+      <div class="section-head"><div class="eyebrow">Why train at Stark?</div><h2>MORE THAN A <span style="color:var(--lime)">WORKOUT.</span></h2><p>A motivating space to build strength, improve fitness and stay consistent.</p></div>
+      <div class="features">
+        <article class="feature"><div class="feature-icon">✦</div><h3>Modern workout equipment</h3><p>Train with the equipment you need for a focused, effective session.</p></article>
+        <article class="feature"><div class="feature-icon">♟</div><h3>Expert trainers</h3><p>Get guidance and encouragement as you work towards your fitness goals.</p></article>
+        <article class="feature"><div class="feature-icon">✓</div><h3>Flexible packages</h3><p>Choose a membership duration that works for your schedule and budget.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="pricing" id="offers">
+    <div class="container">
+      <div class="section-head"><div class="eyebrow">Membership plans</div><h2>CHOOSE YOUR <span style="color:var(--lime)">COMMITMENT.</span></h2><p>Simple packages. Serious progress. Contact the club to confirm current availability and offer terms.</p></div>
+      <div class="price-grid">
+        <article class="price-card"><div class="tag">Get started</div><h3>1 Month</h3><div class="price">₹1,000</div><p>One-month membership</p><a class="btn" href="tel:+918078412225">Enquire now</a></article>
+        <article class="price-card popular"><div class="tag">Popular choice</div><h3>3 Month Package</h3><div class="price">₹2,500</div><p>Build a consistent routine</p><a class="btn" href="tel:+918078412225">Enquire now</a></article>
+        <article class="price-card"><div class="tag">Best value</div><h3>6 Month Package</h3><div class="price">₹4,500</div><p>Stay committed for longer</p><a class="btn" href="tel:+918078412225">Enquire now</a></article>
+        <article class="price-card"><div class="tag">Long-term</div><h3>1 Year Package</h3><div class="price">₹7,500</div><p>A full year of training</p><a class="btn" href="tel:+918078412225">Enquire now</a></article>
+      </div>
+      <p class="offer-note"><strong>NO ADMISSION FEE</strong> — featured in the supplied promotion. Please call to confirm whether this offer is currently active.</p>
+    </div>
+  </section>
+
+  <section id="workouts">
+    <div class="container">
+      <div class="section-head"><div class="eyebrow">Move with purpose</div><h2>QUICK WORKOUT <span style="color:var(--lime)">DEMOS.</span></h2><p>Three simple movement previews to get you familiar with the basics. Start light and focus on form.</p></div>
+      <div class="demo-grid">
+        <article class="demo-card"><div class="demo-art squat"><div class="figure"><i class="head"></i><i class="torso"></i><i class="limb arm1"></i><i class="limb arm2"></i><i class="limb leg1"></i><i class="limb leg2"></i></div></div><div class="demo-info"><h3>Bodyweight squat</h3><p>Keep your chest lifted, sit your hips back and press through your feet to stand.</p><a href="https://www.youtube.com/results?search_query=bodyweight+squat+exercise+proper+form+short" target="_blank" rel="noopener">Watch short demo ↗</a></div></article>
+        <article class="demo-card"><div class="demo-art push"><div class="figure"><i class="head"></i><i class="torso"></i><i class="limb arm1"></i><i class="limb arm2"></i><i class="limb leg1"></i><i class="limb leg2"></i></div></div><div class="demo-info"><h3>Push-up</h3><p>Brace your core, keep a straight body line and lower with control.</p><a href="https://www.youtube.com/results?search_query=push+up+proper+form+short+exercise+tutorial" target="_blank" rel="noopener">Watch short demo ↗</a></div></article>
+        <article class="demo-card"><div class="demo-art plank"><div class="figure"><i class="head"></i><i class="torso"></i><i class="limb arm1"></i><i class="limb arm2"></i><i class="limb leg1"></i><i class="limb leg2"></i></div></div><div class="demo-info"><h3>Forearm plank</h3><p>Keep elbows under shoulders and hold a steady, neutral body position.</p><a href="https://www.youtube.com/results?search_query=forearm+plank+proper+form+short+demo" target="_blank" rel="noopener">Watch short demo ↗</a></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="container contact-grid">
+      <div><div class="eyebrow">Take the first step</div><h2>READY TO<br><span style="color:var(--lime)">GET STRONGER?</span></h2><p>Call Stark Fitness Club to ask about memberships, training and current offers.</p><a class="btn" href="https://wa.me/918078412225" target="_blank" rel="noopener">WhatsApp us ↗</a></div>
+      <div class="contact-list">
+        <a class="contact-item" href="tel:+918078412225"><span class="symbol">☎</span><span><small>Call / WhatsApp</small><strong>8078412225</strong></span></a>
+        <a class="contact-item" href="tel:+919605291004"><span class="symbol">☎</span><span><small>Phone</small><strong>+91 9605291004</strong></span></a>
+        <a class="contact-item" href="tel:+919605239882"><span class="symbol">☎</span><span><small>Phone</small><strong>9605239882</strong></span></a>
+        <a class="contact-item" href="tel:+919847522344"><span class="symbol">☎</span><span><small>Phone</small><strong>9847522344</strong></span></a>
+        <div class="contact-item"><span class="symbol">⌖</span><span><small>Find us</small><strong>Near CC Petrol Pump</strong></span></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="container footer-inner"><span>© <span id="year"></span> <strong>STARK FITNESS CLUB</strong>. All rights reserved.</span><span>Train strong. Live strong.</span></div></footer>
+<a class="whatsapp" href="https://wa.me/918078412225" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">✆</a>
+<script>
+  const slides=[...document.querySelectorAll('.slide')], dots=[...document.querySelectorAll('#dots button')];
+  let current=0;
+  function showSlide(n){current=(n+slides.length)%slides.length;slides.forEach((s,i)=>s.classList.toggle('active',i===current));dots.forEach((d,i)=>d.classList.toggle('active',i===current));}
+  document.getElementById('prev').addEventListener('click',()=>showSlide(current-1));
+  document.getElementById('next').addEventListener('click',()=>showSlide(current+1));
+  dots.forEach((d,i)=>d.addEventListener('click',()=>showSlide(i)));
+  setInterval(()=>showSlide(current+1),6000);
+  document.getElementById('year').textContent=new Date().getFullYear();
+  const menu=document.getElementById('menu'), nav=document.getElementById('navlinks');
+  menu.addEventListener('click',()=>nav.classList.toggle('open'));
+  nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+</script>
+</body>
+</html>
